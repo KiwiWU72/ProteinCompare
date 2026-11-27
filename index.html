@@ -47,8 +47,8 @@
       --shadow-phone:    rgba(0,0,0,0.15) 0px 0px 24px 0px;
 
       /* Typography */
-      --font-display:    'Fraunces', Georgia, 'Times New Roman', serif;
-      --font-ui:         'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-display:    'Fraunces', Georgia, 'Times New Roman', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', serif;
+      --font-ui:         'Inter', ui-sans-serif, system-ui, -apple-system, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
 
       /* Spacing */
       --sp-4:  4px;  --sp-8:  8px;  --sp-12: 12px; --sp-16: 16px;
@@ -783,6 +783,161 @@
     }
 
     /* ================================================================
+       v2 — PROS / CONS / BLIND SPOTS
+       ================================================================ */
+    :root { color-scheme: light only; }
+    .span-2 { grid-column: 1 / -1; }
+
+    .detail-panel.mech {
+      background: var(--card-parchment) !important;
+      border: 1px solid var(--stone-surface);
+    }
+    .detail-panel.mech .panel-title { color: var(--ash) !important; }
+
+    .pc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pc-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--graphite) !important;
+    }
+    .pc-list li::before {
+      content: '';
+      position: absolute;
+      left: 2px; top: 9px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+    }
+    .pros .pc-list li::before { background: #1a7a3c !important; }
+    .cons .pc-list li::before { background: #b02030 !important; }
+    .pc-list strong { color: var(--charcoal) !important; font-weight: 600; }
+
+    .blind-wrap {
+      border-top: 1px dashed var(--fog);
+      padding-top: var(--sp-16);
+    }
+    .blind-head {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--charcoal) !important;
+      margin-bottom: var(--sp-12);
+    }
+    .blind-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-12);
+    }
+    .role-card {
+      border-radius: var(--r-card);
+      padding: var(--sp-16) var(--sp-20);
+      background: var(--card-white) !important;
+      box-shadow: var(--shadow-card);
+      border-top: 3px solid;
+    }
+    .role-card.rd  { border-top-color: var(--sky) !important; }
+    .role-card.buy { border-top-color: var(--sunburst) !important; }
+    .role-card.mkt { border-top-color: var(--flamingo) !important; }
+    .role-tag {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--charcoal) !important;
+      margin-bottom: 6px;
+    }
+    .role-card p:not(.role-tag) {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--graphite) !important;
+    }
+    .role-card strong { color: var(--charcoal) !important; }
+
+    /* ================================================================
+       v2 — AMINO ACID TABLE
+       ================================================================ */
+    .aa-table-wrap {
+      background: var(--card-white) !important;
+      box-shadow: var(--shadow-card);
+      border-radius: var(--r-card);
+      overflow-x: auto;
+    }
+    .aa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 820px;
+    }
+    .aa-table th, .aa-table td {
+      padding: 9px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--stone-surface);
+      white-space: nowrap;
+      color: var(--graphite) !important;
+    }
+    .aa-table thead th {
+      position: sticky; top: 0;
+      background: var(--card-white) !important;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--charcoal) !important;
+      text-align: center;
+      line-height: 1.35;
+    }
+    .aa-table thead th small { display: block; font-weight: 400; color: var(--ash) !important; }
+    .aa-table th.aa-name, .aa-table td.aa-name {
+      text-align: left;
+      font-weight: 500;
+      color: var(--charcoal) !important;
+      position: sticky; left: 0;
+      background: var(--card-white) !important;
+    }
+    .aa-table td.aa-name small { color: var(--ash) !important; font-weight: 400; margin-left: 4px; }
+    .aa-table tr.group td {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ash) !important;
+      background: var(--card-parchment) !important;
+    }
+    .aa-table tr.sum td { font-weight: 600; color: var(--charcoal) !important; }
+    .aa-table td.na { color: var(--fog) !important; }
+    .aa-table td.calc { font-style: italic; }
+    .aa-table th.calc { color: #1a7a3c !important; }
+
+    .aa-notes {
+      margin-top: var(--sp-20);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-8);
+      max-width: 860px;
+    }
+    .aa-notes p { font-size: 13px; line-height: 1.7; color: var(--ash) !important; }
+    .aa-notes strong { color: var(--graphite) !important; }
+
+    .leu-card {
+      margin-top: var(--sp-48);
+      background: var(--card-white) !important;
+      box-shadow: var(--shadow-card);
+      border-radius: var(--r-card);
+      padding: var(--sp-32);
+      max-width: 760px;
+    }
+    .leu-card .formula-goal { margin-bottom: var(--sp-24); }
+
+    .sources { margin-top: var(--sp-24); text-align: left; display: inline-block; max-width: 640px; }
+    .sources p { font-size: 12px; line-height: 1.7; color: var(--ash) !important; }
+
+    @media (max-width: 900px) {
+      .blind-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ================================================================
        RESPONSIVE
        ================================================================ */
     @media (max-width: 900px) {
@@ -829,6 +984,7 @@
       <!-- Center links -->
       <ul class="nav-links">
         <li><a href="#matrix">蛋白質矩陣</a></li>
+        <li><a href="#amino">胺基酸列表</a></li>
         <li><a href="#solutions">精準配比</a></li>
       </ul>
 
@@ -1174,7 +1330,7 @@
     <div class="section-intro">
       <span class="tag">真實世界建材庫</span>
       <h2 class="section-title">蛋白質優缺點矩陣</h2>
-      <p class="section-body">五種主流蛋白質的底層機制與你必須知道的限制。沒有神話，只有第一性原理。</p>
+      <p class="section-body">七種主流蛋白質的底層機制、優點、缺點，以及研發、採購、行銷最常漏看的地方。點開每張卡片看完整內容。</p>
     </div>
 
     <div class="protein-list" id="protein-grid">
@@ -1187,26 +1343,30 @@
             <p class="protein-name">乳清蛋白 <span style="font-weight:400; color:var(--ash);">Whey</span></p>
             <p class="protein-sub">極速吸收 · mTORC1 啟動王</p>
           </div>
-          <span class="diaas-badge" style="background:#fff3ee; color:#bf2900;">DIAAS ~1.09</span>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 9l6 6 6-6"/>
-          </svg>
+          <span class="diaas-badge" style="background:#fff3ee; color:#bf2900;">DIAAS 1.09（WPI）</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
         </div>
         <div class="protein-body">
           <div class="protein-body-inner">
+            <div class="detail-panel mech span-2">
+              <p class="panel-title">底層機制</p>
+              <p>WPI 的 DIAAS 為 1.09。<strong>極速吸收</strong>，富含亮胺酸（Leucine），能快速穿過腸道進入血液，直接啟動 <strong>mTORC1 肌肉合成路徑</strong>，是對抗高齡合成阻抗的主力工具。</p>
+            </div>
             <div class="detail-panel pros">
-              <p class="panel-title">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                底層機制
-              </p>
-              <p>DIAAS ~1.09。<strong>極速吸收</strong>，富含亮胺酸（Leucine），能極速穿過腸道進入血液，直接啟動 <strong>mTORC1 肌肉合成路徑</strong>。是對抗高齡合成阻抗的最佳利器。</p>
+              <p class="panel-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 優點</p>
+              <ul class="pc-list"><li>亮胺酸 <strong>8.6 g／100 g 原料粉</strong>，本頁比較組最高（Gorissen 2018）</li><li>WPI 的 DIAAS 為 1.09，高於大豆 0.90、豌豆 0.82（Rutherfurd 2015）</li><li>半胱胺酸 0.8 g，為表中最高，是穀胱甘肽的前驅物</li><li>WPI 可做酸性清澈飲品，風味溫和、全球供應鏈成熟</li></ul>
             </div>
             <div class="detail-panel cons">
-              <p class="panel-title">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                缺點
-              </p>
-              <p>毫無飽足感，<strong>無法當作代餐</strong>。會引發較大胰島素波動。若沒有搭配<strong>阻力訓練</strong>，吃再多也只會變成昂貴的熱量。</p>
+              <p class="panel-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg> 缺點</p>
+              <ul class="pc-list"><li>飽足感低，<strong>無法當作代餐</strong>；胰島素波動較大</li><li>屬牛奶過敏原；WPC 仍含乳糖</li><li>β-乳球蛋白遇熱易變性，高溫殺菌飲品容易沉澱或膠化</li><li>價格跟著國際乳品與起司產量波動</li></ul>
+            </div>
+            <div class="blind-wrap span-2">
+              <p class="blind-head">👀 沒人提醒你的地方</p>
+              <div class="blind-grid">
+                <div class="role-card rd"><p class="role-tag">🧪 研發 R&amp;D</p><p>pH 4.5–5.5 接近乳清蛋白等電點，是最容易沉澱的區間——中性 RTD 與酸性清飲要分開設計。高蛋白棒放久會變硬（水分遷移＋梅納反應），用 WPC 時含乳糖，褐變更快。</p></div>
+                <div class="role-card buy"><p class="role-tag">📦 採購 Procurement</p><p>規格書的蛋白質要看是「乾基 dry basis」還是「原樣 as is」，WPC80 兩者可差好幾個百分點。凱氏定氮只量氮，便宜的甘胺酸、牛磺酸可以灌高數字（protein spiking）——進貨請要求<strong>胺基酸圖譜</strong>，不要只看蛋白含量。</p></div>
+                <div class="role-card mkt"><p class="role-tag">📣 行銷 Marketing</p><p>「乳清＝增肌」只有搭配阻力訓練才成立。營養宣稱用字要符合衛福部《包裝食品營養宣稱應遵行事項》，功效描述不能跨到療效。</p></div>
+              </div>
             </div>
           </div>
         </div>
@@ -1218,28 +1378,32 @@
           <div class="protein-icon" style="background:#fffaed;">🍼</div>
           <div class="protein-name-block">
             <p class="protein-name">牛奶蛋白 <span style="font-weight:400; color:var(--ash);">Milk / Casein</span></p>
-            <p class="protein-sub">長效緩釋 · 7 小時正氮防護網</p>
+            <p class="protein-sub">長效緩釋 · 長時間正氮防護網</p>
           </div>
-          <span class="diaas-badge" style="background:#fffaed; color:#a07800;">DIAAS ~1.18</span>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 9l6 6 6-6"/>
-          </svg>
+          <span class="diaas-badge" style="background:#fffaed; color:#a07800;">DIAAS 1.18（MPC）</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
         </div>
         <div class="protein-body">
           <div class="protein-body-inner">
+            <div class="detail-panel mech span-2">
+              <p class="panel-title">底層機制</p>
+              <p>牛奶濃縮蛋白（MPC）的 DIAAS 為 1.18，是本頁<strong>評分最高</strong>的蛋白。其中的微膠粒酪蛋白在胃酸中形成凝塊，提供長達 <strong>5–7 小時</strong>的緩慢胜肽釋放，建立長效正氮平衡。</p>
+            </div>
             <div class="detail-panel pros">
-              <p class="panel-title">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                底層機制
-              </p>
-              <p>DIAAS ~1.18，目前<strong>評分最高</strong>。在胃酸中形成凝塊，提供長達 <strong>5–7 小時</strong>的緩慢胜肽釋放，建立長效正氮平衡的防禦網。</p>
+              <p class="panel-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 優點</p>
+              <ul class="pc-list"><li>MPC 的 DIAAS 1.18，高於 WPI 1.09（Rutherfurd 2015）</li><li>微膠粒酪蛋白在胃中凝塊，釋放慢，適合長時間空腹前</li><li>比乳清耐熱，較能承受 UHT；酪蛋白鈉乳化力強</li><li>天然帶鈣，可同時做鈣強化</li></ul>
             </div>
             <div class="detail-panel cons">
-              <p class="panel-title">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                缺點
-              </p>
-              <p>無法快速啟動合成信號，<strong>不適合訓後急救</strong>。含有乳糖與酪蛋白，腸道敏感者極易引發<strong>脹氣與發炎</strong>。</p>
+              <p class="panel-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg> 缺點</p>
+              <ul class="pc-list"><li>起效慢，<strong>不適合訓後急救</strong></li><li>牛奶過敏原；MPC 含乳糖，腸道敏感者易<strong>脹氣</strong></li><li>高濃度時黏度高，口感厚重</li><li>pH 4.6 附近酪蛋白會沉澱，不能直接做酸性飲品</li></ul>
+            </div>
+            <div class="blind-wrap span-2">
+              <p class="blind-head">👀 沒人提醒你的地方</p>
+              <div class="blind-grid">
+                <div class="role-card rd"><p class="role-tag">🧪 研發 R&amp;D</p><p>MPC 粉放越久溶解度越差，同一批料放半年後打漿可能出現顆粒。高蛋白 UHT 飲品要注意儲存期間的老化膠化（age gelation），常需要磷酸鹽或檸檬酸鹽調整鈣離子。</p></div>
+                <div class="role-card buy"><p class="role-tag">📦 採購 Procurement</p><p>「牛奶蛋白」可能是 MPC、微膠粒酪蛋白或酪蛋白鈉，功能與價格完全不同，下單前先確認型態。MPC 要先進先出、看製造日期；酪蛋白鈉會帶入鈉，影響營養標示。</p></div>
+                <div class="role-card mkt"><p class="role-tag">📣 行銷 Marketing</p><p>「長時間緩釋」講的是微膠粒酪蛋白的凝塊特性，換成酪蛋白鈉或水解酪蛋白就不一定成立，文案要跟實際原料型態對齊。</p></div>
+              </div>
             </div>
           </div>
         </div>
@@ -1251,28 +1415,32 @@
           <div class="protein-icon" style="background:#edf5ff;">🫘</div>
           <div class="protein-name-block">
             <p class="protein-name">分離大豆蛋白 <span style="font-weight:400; color:var(--ash);">Soy Isolate</span></p>
-            <p class="protein-sub">天然氮泵 · 精胺酸 7–8%</p>
+            <p class="protein-sub">天然氮泵 · 高精胺酸</p>
           </div>
-          <span class="diaas-badge" style="background:#edf5ff; color:#0060b8;">DIAAS ~0.90</span>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 9l6 6 6-6"/>
-          </svg>
+          <span class="diaas-badge" style="background:#edf5ff; color:#0060b8;">DIAAS 0.90</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
         </div>
         <div class="protein-body">
           <div class="protein-body-inner">
+            <div class="detail-panel mech span-2">
+              <p class="panel-title">底層機制</p>
+              <p>SPI 的 DIAAS 約 0.90，是植物蛋白中最接近乳品的一個。富含<strong>精胺酸</strong>，可作為<strong>一氧化氮（NO）</strong>的前驅物，促進血管舒張與血流。</p>
+            </div>
             <div class="detail-panel pros">
-              <p class="panel-title">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                底層機制
-              </p>
-              <p>DIAAS ~0.90。富含<strong>精胺酸</strong>（高達 7–8%），自帶天然氮泵效應，促進<strong>一氧化氮（NO）生成</strong>與血管舒張，增加全身血流量。</p>
+              <p class="panel-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 優點</p>
+              <ul class="pc-list"><li>SPI 的 DIAAS 0.90，高於豌豆 0.82、米 0.37（Rutherfurd 2015）</li><li>精胺酸 4.8 g／100 g 原料粉，是乳清 1.7 g 的近 3 倍（Gorissen 2018）</li><li>凝膠、乳化、保水功能強，肉品與烘焙應用廣</li><li>全球產量大，價格相對穩定</li></ul>
             </div>
             <div class="detail-panel cons">
-              <p class="panel-title">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                缺點
-              </p>
-              <p>亮胺酸密度<strong>不如乳清</strong>，增肌極限值較低。即使純化，部分族群仍可能因微量殘留寡糖而<strong>脹氣</strong>。</p>
+              <p class="panel-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg> 缺點</p>
+              <ul class="pc-list"><li>屬過敏原標示項目</li><li>亮胺酸 5.0 g，低於乳清的 8.6 g，增肌上限較低</li><li>豆腥味；殘留寡糖可能造成<strong>脹氣</strong></li><li>消費者對基改與異黃酮有疑慮</li></ul>
+            </div>
+            <div class="blind-wrap span-2">
+              <p class="blind-head">👀 沒人提醒你的地方</p>
+              <div class="blind-grid">
+                <div class="role-card rd"><p class="role-tag">🧪 研發 R&amp;D</p><p>豆腥味主要來自脂氧合酶產生的己醛等醛類，要選低風味規格或做遮味。飲品中黏度與凝膠會隨加熱上升，高濃度配方先做熱處理測試。植酸會綁住鈣、鐵、鋅，礦物強化的效果可能打折。</p></div>
+                <div class="role-card buy"><p class="role-tag">📦 採購 Procurement</p><p>「非基改」需要身分保存（IP）文件鏈才能標示。不同產地與萃取製程（含溶劑殘留檢驗）會影響風味與價格，同規格換供應商要重做官能測試。</p></div>
+                <div class="role-card mkt"><p class="role-tag">📣 行銷 Marketing</p><p>異黃酮與「雌激素」的疑慮是常見的購買阻力，要先準備好衛教說法；「非基改」宣稱必須有文件佐證。</p></div>
+              </div>
             </div>
           </div>
         </div>
@@ -1284,28 +1452,32 @@
           <div class="protein-icon" style="background:#edfaf2;">🌿</div>
           <div class="protein-name-block">
             <p class="protein-name">豌豆 + 米蛋白 <span style="font-weight:400; color:var(--ash);">Plant Alloy</span></p>
-            <p class="protein-sub">植物互補合金 · 零過敏原</p>
+            <p class="protein-sub">植物互補合金 · 不含牛奶與大豆</p>
           </div>
           <span class="diaas-badge" style="background:#edfaf2; color:#1a7a3c;">互補光譜</span>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 9l6 6 6-6"/>
-          </svg>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
         </div>
         <div class="protein-body">
           <div class="protein-body-inner">
+            <div class="detail-panel mech span-2">
+              <p class="panel-title">底層機制</p>
+              <p><strong>避開牛奶與大豆兩大過敏原</strong>。豌豆的離胺酸高、米蛋白的甲硫胺酸高，兩者互補，拼出更完整的<strong>必需胺基酸光譜</strong>（70:30 試算見下方胺基酸表）。</p>
+            </div>
             <div class="detail-panel pros">
-              <p class="panel-title">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                底層機制
-              </p>
-              <p><strong>避開所有乳糖與大豆過敏原</strong>。豌豆高 BCAA 搭配米蛋白高甲硫胺酸，完美拼湊出媲美動物蛋白的<strong>必需胺基酸光譜</strong>。</p>
+              <p class="panel-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 優點</p>
+              <ul class="pc-list"><li>豌豆補離胺酸、米補甲硫胺酸，混合後兩項都比單一來源完整</li><li>不含牛奶與大豆</li><li>純素、潔淨標示，永續故事好講</li><li>兩種原料都普遍為非基改</li></ul>
             </div>
             <div class="detail-panel cons">
-              <p class="panel-title">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                缺點
-              </p>
-              <p>植物基質帶有<strong>抗營養因子</strong>，消化率天生較低。必須提高 <strong>20% 劑量</strong>才能達到同等效果。天然帶有豆腥與沙感，<strong>適口性極具挑戰</strong>。</p>
+              <p class="panel-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg> 缺點</p>
+              <ul class="pc-list"><li>消化率較低，需提高約 <strong>20% 劑量</strong></li><li>帶豆腥味與沙感，<strong>適口性具挑戰</strong></li><li>兩種原料加起來成本通常高於大豆</li></ul>
+            </div>
+            <div class="blind-wrap span-2">
+              <p class="blind-head">👀 沒人提醒你的地方</p>
+              <div class="blind-grid">
+                <div class="role-card rd"><p class="role-tag">🧪 研發 R&amp;D</p><p>兩者粒徑與溶解度不同，混合後容易分層沉降，飲品需要懸浮系統（如高醯基結蘭膠或柑橘纖維）。比例不是越平均越好，要用胺基酸表算出限制胺基酸再決定。</p></div>
+                <div class="role-card buy"><p class="role-tag">📦 採購 Procurement</p><p>兩個原料就是兩套規格、兩個供應風險。米蛋白每批都要看重金屬（砷、鎘、鉛）COA。美國自 2024 年 8 月起對中國產豌豆蛋白實施反傾銷與平衡稅令，國際貨流與報價可能連動。</p></div>
+                <div class="role-card mkt"><p class="role-tag">📣 行銷 Marketing</p><p>「零過敏原」說法過度——豌豆本身也有過敏個案，建議改成「不含牛奶、大豆」。「完全蛋白」宣稱要用混合比例的胺基酸計算佐證。</p></div>
+              </div>
             </div>
           </div>
         </div>
@@ -1316,97 +1488,142 @@
         <div class="protein-header" role="button" tabindex="0" aria-expanded="false">
           <div class="protein-icon" style="background:#fff9e8;">🦴</div>
           <div class="protein-name-block">
-            <p class="protein-name">膠原蛋白 <span style="font-weight:400; color:var(--ash);">Collagen</span></p>
+            <p class="protein-name">膠原蛋白 <span style="font-weight:400; color:var(--ash);">Collagen / BCP</span></p>
             <p class="protein-sub">結締組織修復信號 · 非肌肉蛋白</p>
           </div>
           <span class="diaas-badge" style="background:#fff9e8; color:#a07800;">DIAAS 0</span>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 9l6 6 6-6"/>
-          </svg>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
         </div>
         <div class="protein-body">
           <div class="protein-body-inner">
+            <div class="detail-panel mech span-2">
+              <p class="panel-title">底層機制</p>
+              <p>含有獨特的「<strong>甘胺酸-脯胺酸-羥脯胺酸</strong>」雙／三胜肽，BCP 特定胜肽不需完全分解即可作為<strong>信號</strong>，刺激結締組織細胞的膠原合成。GELITA 的 <strong>FORTIGEL®</strong> 以軟骨與關節為目標，是研究關節結締組織最多的 BCP 之一。</p>
+            </div>
             <div class="detail-panel pros">
-              <p class="panel-title">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                底層機制
-              </p>
-              <p>含有獨特「<strong>甘胺酸-脯胺酸-羥脯胺酸</strong>」雙/三胜肽，BCP 特定序列胺基酸，不需完全分解即可直接作為<strong>信號</strong>，刺激纖維母細胞修復<strong>關節與皮膚結締組織</strong>。臨床驗證配方 <strong>Fortigel®</strong> 能直接促進白色軟骨組織（White Connective Tissue）增生，顯著<strong>加強關節韌帶與軟骨結構</strong>，是目前對結締組織修復研究最深入的膠原規格。</p>
+              <p class="panel-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 優點</p>
+              <ul class="pc-list"><li>甘胺酸 22.2、脯胺酸 12.7、羥脯胺酸 11.9 g／100 g（GELITA 典型值），其他蛋白給不了這個組成</li><li>特定胜肽（如 Pro-Hyp）可被吸收，BCP 有<strong>產品專屬</strong>臨床</li><li>口味中性、冷水溶解好、不膠化，耐熱耐酸，飲品好添加</li><li>潔淨標示，無 E-number</li></ul>
             </div>
             <div class="detail-panel cons">
-              <p class="panel-title">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                缺點
-              </p>
-              <p><strong>長肌肉效率極低</strong>，不適合作為主要蛋白質來源。若沒有搭配足量<strong>維生素C</strong>與充足的基礎熱量，吃進去只會被當作一般熱量燒掉。</p>
+              <p class="panel-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg> 缺點</p>
+              <ul class="pc-list"><li>缺色胺酸，DIAAS 為 0；亮胺酸只有 2.7 g，<strong>長肌肉效率極低</strong></li><li>不能當主要蛋白質來源</li><li>來源（牛、豬、魚）牽涉宗教與飲食限制</li><li>單價高於一般蛋白</li></ul>
+            </div>
+            <div class="blind-wrap span-2">
+              <p class="blind-head">👀 沒人提醒你的地方</p>
+              <div class="blind-grid">
+                <div class="role-card rd"><p class="role-tag">🧪 研發 R&amp;D</p><p>臨床效果是「特定產品＋特定劑量」綁在一起，一般膠原胜肽不能直接套 BCP 的數據。胜肽和還原糖一起加熱會褐變，RTD 要留意儲存期顏色漂移。</p></div>
+                <div class="role-card buy"><p class="role-tag">📦 採購 Procurement</p><p>膠原的氮換算係數是 <strong>5.55</strong>（GELITA 規格），若供應商用 6.25 計算，蛋白質會高估約 13%——比價前先統一基準。一般水解膠原與 BCP 價格不能直接比；物種、產地、清真等證明文件要齊。</p></div>
+                <div class="role-card mkt"><p class="role-tag">📣 行銷 Marketing</p><p>在乳清產品裡加膠原可以拉高蛋白質數字，但不會提高 DIAAS；美國 FDA 的蛋白質 %DV 需用 PDCAAS 校正，膠原的貢獻趨近 0。台灣一般食品不可宣稱改善關節或皮膚等療效。</p></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- ── 6. 豌豆蛋白（獨立）── -->
+      <!-- ── 6. 豌豆蛋白 ── -->
       <div class="protein-card fade-up" data-index="5">
         <div class="protein-header" role="button" tabindex="0" aria-expanded="false">
           <div class="protein-icon" style="background:#edfaf2;">🫛</div>
           <div class="protein-name-block">
             <p class="protein-name">豌豆蛋白 <span style="font-weight:400; color:var(--ash);">Pea Protein</span></p>
-            <p class="protein-sub">天然氮泵基底 · 高精胺酸 BCAA</p>
+            <p class="protein-sub">高離胺酸 · 高精胺酸植物基底</p>
           </div>
-          <span class="diaas-badge" style="background:#edfaf2; color:#1a7a3c;">DIAAS ~0.82</span>
+          <span class="diaas-badge" style="background:#edfaf2; color:#1a7a3c;">DIAAS 0.82</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
         </div>
         <div class="protein-body">
           <div class="protein-body-inner">
+            <div class="detail-panel mech span-2">
+              <p class="panel-title">底層機制</p>
+              <p>PPC 的 DIAAS 約 0.82。<strong>離胺酸豐富</strong>，精胺酸是本表最高，可作為一氧化氮（NO）前驅物。不含牛奶、大豆，是常用的植物性肌肉蛋白基底。</p>
+            </div>
             <div class="detail-panel pros">
-              <p class="panel-title">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                底層機制
-              </p>
-              <p>DIAAS ~0.82。富含 BCAA，<strong>精胺酸（Arginine）含量高達 8%</strong>，促進一氧化氮（NO）生成，帶有天然氮泵效應。不含乳糖、大豆過敏原，是最友好的植物性肌肉蛋白基底。</p>
+              <p class="panel-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 優點</p>
+              <ul class="pc-list"><li>離胺酸 4.7 g／100 g，是米蛋白 1.9 g 的 2.5 倍（Gorissen 2018）</li><li>精胺酸 5.9 g，本表最高</li><li>不含牛奶、大豆，多為非基改</li><li>乳化、起泡、成膠適合植物肉與植物奶</li></ul>
             </div>
             <div class="detail-panel cons">
-              <p class="panel-title">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                缺點
-              </p>
-              <p><strong>離胺酸（Lysine）含量先天不足</strong>，單獨使用時胺基酸光譜不完整，無法與動物蛋白媲美。必須與米蛋白搭配才能解鎖完整效能。帶有明顯<strong>豆腥味</strong>，適口性具挑戰。</p>
+              <p class="panel-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg> 缺點</p>
+              <ul class="pc-list"><li>限制胺基酸是<strong>甲硫胺酸＋半胱胺酸</strong>（不是離胺酸）</li><li>亮胺酸 5.7 g，仍低於乳清的 8.6 g</li><li>豆腥、沙感、顏色偏黃</li><li>部分規格鈉含量偏高，請看 COA</li></ul>
+            </div>
+            <div class="blind-wrap span-2">
+              <p class="blind-head">👀 沒人提醒你的地方</p>
+              <div class="blind-grid">
+                <div class="role-card rd"><p class="role-tag">🧪 研發 R&amp;D</p><p>舊版說「豌豆缺離胺酸」是錯的，互補方向要反過來看——豌豆缺的是含硫胺基酸。濕法與乾法分離的風味、溶解度差異大，打樣要用量產同規格。</p></div>
+                <div class="role-card buy"><p class="role-tag">📦 採購 Procurement</p><p>確認是濃縮還是分離規格、實際蛋白含量；COA 要看鈉與重金屬。產地（加拿大、法國、中國）牽涉關稅與報價變動。</p></div>
+                <div class="role-card mkt"><p class="role-tag">📣 行銷 Marketing</p><p>「高 BCAA」用語要小心，豌豆的亮胺酸明顯低於乳清，比較型宣稱容易被挑戰。</p></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- ── 7. 米蛋白（獨立）── -->
+      <!-- ── 7. 米蛋白 ── -->
       <div class="protein-card fade-up" data-index="6">
         <div class="protein-header" role="button" tabindex="0" aria-expanded="false">
           <div class="protein-icon" style="background:#fffaed;">🌾</div>
           <div class="protein-name-block">
             <p class="protein-name">米蛋白 <span style="font-weight:400; color:var(--ash);">Rice Protein</span></p>
-            <p class="protein-sub">含硫胺基酸儲庫 · 超低過敏原</p>
+            <p class="protein-sub">含硫胺基酸儲庫 · 低過敏</p>
           </div>
-          <span class="diaas-badge" style="background:#fffaed; color:#a07800;">DIAAS ~0.59</span>
+          <span class="diaas-badge" style="background:#fffaed; color:#a07800;">DIAAS 0.37</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
         </div>
         <div class="protein-body">
           <div class="protein-body-inner">
+            <div class="detail-panel mech span-2">
+              <p class="panel-title">底層機制</p>
+              <p>富含<strong>甲硫胺酸</strong>，是豌豆蛋白最好的補位拼圖，也是體內<strong>穀胱甘肽（GSH）</strong>合成所需含硫胺基酸的來源。過敏個案少，腸胃耐受度高。</p>
+            </div>
             <div class="detail-panel pros">
-              <p class="panel-title">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                底層機制
-              </p>
-              <p>富含<strong>含硫胺基酸（甲硫胺酸、半胱胺酸）</strong>，是豌豆蛋白的完美拼圖，也是夜間肝臟<strong>穀胱甘肽（GSH）抗氧化合成</strong>的關鍵原料。過敏原風險幾乎為零，腸胃耐受度極高。</p>
+              <p class="panel-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 優點</p>
+              <ul class="pc-list"><li>甲硫胺酸 2.0 g／100 g，遠高於豌豆的 0.3 g（Gorissen 2018）</li><li>過敏個案少，腸胃耐受佳</li><li>風味清淡，不搶味</li></ul>
             </div>
             <div class="detail-panel cons">
-              <p class="panel-title">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                缺點
-              </p>
-              <p><strong>離胺酸含量極低</strong>，單獨使用時胺基酸光譜嚴重殘缺，無法作為主力蛋白質。質地有<strong>沙感</strong>，口味清淡近似無味。必須與豌豆蛋白搭配才具備實用價值。</p>
+              <p class="panel-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg> 缺點</p>
+              <ul class="pc-list"><li>離胺酸 1.9 g，本表最低；米蛋白濃縮的 DIAAS 只有 0.37</li><li>溶解度低、<strong>沙感</strong>明顯</li><li>單獨使用無法當主力蛋白</li></ul>
+            </div>
+            <div class="blind-wrap span-2">
+              <p class="blind-head">👀 沒人提醒你的地方</p>
+              <div class="blind-grid">
+                <div class="role-card rd"><p class="role-tag">🧪 研發 R&amp;D</p><p>不溶性高，在飲品中很快沉降，要搭配懸浮膠體或微細化研磨。烘焙時吸水率高，配方水量要重新抓。</p></div>
+                <div class="role-card buy"><p class="role-tag">📦 採購 Procurement</p><p>稻米會累積砷、鎘，米蛋白每批都要有重金屬檢驗。糙米蛋白與白米蛋白規格不同，合約要寫清楚。</p></div>
+                <div class="role-card mkt"><p class="role-tag">📣 行銷 Marketing</p><p>舊版的 DIAAS 0.59 是熟米飯的數值，米蛋白濃縮物是 0.37，標章與文案已更正。「糙米蛋白」不等於「全穀」宣稱。</p></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
     </div><!-- /protein-list -->
+  </section>
+
+  <div class="divider"><hr /></div>
+
+  <!-- ================================================================
+       AMINO ACID TABLE
+       ================================================================ -->
+  <section class="section" id="amino">
+    <div class="section-intro">
+      <span class="tag">胺基酸列表</span>
+      <h2 class="section-title">胺基酸組成對照表</h2>
+      <p class="section-body">同一基準：每 100 g 原料粉中的胺基酸克數。顏色越深，代表該胺基酸在這一列中越高。</p>
+    </div>
+
+    <div class="aa-table-wrap fade-up">
+      <table class="aa-table" id="aa-table"></table>
+    </div>
+
+    <div class="aa-notes fade-up">
+      <p><strong>怎麼讀這張表</strong>：乳清、牛奶、酪蛋白、大豆、豌豆、糙米為 Gorissen et al. (2018) 以 UPLC-MS/MS 實測的市售原料，單位是 g／100 g 原料；膠原為 GELITA 牛皮膠原胜肽（PEPTIPLUS® XB）典型值，單位是 g／100 g 產品，屬平均值而非規格。「豌豆＋米 70:30」是依前兩欄加權計算；必需胺基酸合計由表中數值加總，與原文相差 ±0.1 屬四捨五入。</p>
+      <p><strong>注意</strong>：Gorissen 未測色胺酸、天門冬胺酸、麩醯胺酸與天門冬醯胺，所以總和低於 100；甲硫胺酸與半胱胺酸對酸水解敏感，不同實驗室的數值差異大，大豆、豌豆的甲硫胺酸實際可能高於表中數值。GELITA 典型值未列色胺酸，膠原本身幾乎不含色胺酸，這也是 DIAAS 為 0 的原因。實際採購請以供應商 COA 為準。</p>
+    </div>
+
+    <div class="leu-card fade-up">
+      <p class="formula-tag">Leucine Equivalent</p>
+      <p class="formula-title">要吃到 25 g 乳清粉的亮胺酸，需要多少 g 原料粉？</p>
+      <p class="formula-goal">基準：25 g 乳清粉 × 8.6% ＝ 約 2.15 g 亮胺酸（以上表數據換算，未計消化率差異）</p>
+      <div class="ratio-bars" id="leu-bars"></div>
+    </div>
   </section>
 
   <div class="divider"><hr /></div>
@@ -1770,6 +1987,13 @@
       本頁面所有資訊僅供教育參考，不構成醫療建議。
       有特殊疾病或用藥者，請先諮詢醫師或合格營養師。
     </p>
+    <div class="sources">
+      <p><strong>資料來源</strong></p>
+      <p>Gorissen SHM et al. Protein content and amino acid composition of commercially available plant-based protein isolates. Amino Acids. 2018;50:1685–1695. doi:10.1007/s00726-018-2640-5</p>
+      <p>Rutherfurd SM et al. Protein digestibility-corrected amino acid scores and digestible indispensable amino acid scores differentially describe protein quality in growing male rats. J Nutr. 2015;145:372–379.（MPC 1.18、WPI 1.09、SPI 0.90、PPC 0.82、RPC 0.37）</p>
+      <p>GELITA AG. Collagen Peptides technical brochure — typical amino acid composition, PEPTIPLUS® XB（N × 5.55）.</p>
+      <p>U.S. Department of Commerce. Certain Pea Protein From the People’s Republic of China: AD/CVD Orders, 89 FR (Aug 26, 2024).</p>
+    </div>
     <p class="footer-brand">Resilience System — 人體恢復力系統</p>
   </footer>
 
@@ -1777,6 +2001,84 @@
        JAVASCRIPT
        ================================================================ -->
   <script>
+
+    /* ─── 0. AMINO ACID TABLE ───────────────────────────────────── */
+    (function () {
+      const cols = [
+        { k:'whey', n:'乳清', s:'Whey' }, { k:'milk', n:'牛奶蛋白', s:'Milk' },
+        { k:'cas',  n:'酪蛋白', s:'Casein' }, { k:'soy', n:'大豆', s:'Soy' },
+        { k:'pea',  n:'豌豆', s:'Pea' }, { k:'rice', n:'糙米', s:'Brown rice' },
+        { k:'blend',n:'豌豆＋米', s:'70:30 試算', calc:true }, { k:'col', n:'膠原', s:'GELITA' }
+      ];
+      // g / 100 g raw material — Gorissen 2018 (whey…rice); GELITA typical (col)
+      const rows = [
+        ['必需胺基酸 EAA'],
+        ['His','組胺酸',   1.4,1.9,1.7,1.5,1.6,1.5, 1.0],
+        ['Ile','異白胺酸', 3.8,2.9,2.3,1.9,2.3,2.0, 1.4],
+        ['Leu','亮胺酸',   8.6,7.0,5.8,5.0,5.7,5.8, 2.7],
+        ['Lys','離胺酸',   7.1,5.9,4.6,3.4,4.7,1.9, 3.6],
+        ['Met','甲硫胺酸', 1.8,2.1,1.6,0.3,0.3,2.0, 0.9],
+        ['Phe','苯丙胺酸', 2.5,3.5,3.1,3.2,3.7,3.7, 2.1],
+        ['Thr','蘇胺酸',   5.4,3.5,2.6,2.3,2.5,2.3, 1.8],
+        ['Val','纈胺酸',   3.5,3.6,3.0,2.2,2.7,2.8, 2.4],
+        ['Trp','色胺酸',   null,null,null,null,null,null, null],
+        ['ΣEAA','必需胺基酸合計','sum'],
+        ['非必需與條件必需胺基酸'],
+        ['Arg','精胺酸',   1.7,2.6,2.1,4.8,5.9,5.4, 7.3],
+        ['Gly','甘胺酸',   1.5,1.5,1.2,2.7,2.8,3.4, 22.2],
+        ['Pro','脯胺酸',   4.8,7.3,6.5,3.3,3.1,3.4, 12.7],
+        ['Hyp','羥脯胺酸', null,null,null,null,null,null, 11.9],
+        ['Hyl','羥離胺酸', null,null,null,null,null,null, 1.6],
+        ['Glu','麩胺酸',   15.5,16.7,13.9,12.4,12.9,12.7, 10.2],
+        ['Asp','天門冬胺酸',null,null,null,null,null,null, 5.8],
+        ['Ala','丙胺酸',   4.2,2.6,2.0,2.8,3.2,4.3, 8.6],
+        ['Ser','絲胺酸',   4.0,4.0,3.4,3.4,3.6,3.4, 3.2],
+        ['Tyr','酪胺酸',   2.4,3.8,3.4,2.2,2.6,3.5, 0.8],
+        ['Cys','半胱胺酸', 0.8,0.2,0.1,0.2,0.2,0.6, null]
+      ];
+      const EAA = ['His','Ile','Leu','Lys','Met','Phe','Thr','Val'];
+      const data = {};
+      rows.forEach(r => {
+        if (r.length < 4) return;
+        const v = r.slice(2);
+        const blend = (v[4] != null && v[5] != null) ? Math.round((v[4]*0.7 + v[5]*0.3)*100)/100 : null;
+        data[r[0]] = [v[0],v[1],v[2],v[3],v[4],v[5],blend,v[6]];
+      });
+      data['ΣEAA'] = cols.map((_, i) => Math.round(EAA.reduce((a, k) => a + (data[k][i] || 0), 0)*10)/10);
+
+      const fmt = x => x == null ? '—' : (Math.round(x*10)/10).toFixed(1);
+      let out = '<thead><tr><th class="aa-name">胺基酸<small>g／100 g 原料</small></th>' +
+        cols.map(c => `<th class="${c.calc ? 'calc' : ''}">${c.n}<small>${c.s}</small></th>`).join('') + '</tr></thead><tbody>';
+      rows.forEach(r => {
+        if (r.length === 1) { out += `<tr class="group"><td colspan="${cols.length+1}">${r[0]}</td></tr>`; return; }
+        const v = data[r[0]];
+        const max = Math.max(...v.filter(x => x != null));
+        const isSum = r[2] === 'sum';
+        out += `<tr class="${isSum ? 'sum' : ''}"><td class="aa-name">${r[1]}<small>${r[0]}</small></td>`;
+        v.forEach((x, i) => {
+          const calc = cols[i].calc ? ' calc' : '';
+          if (x == null) {
+            const t = (r[0] === 'Trp' && cols[i].k === 'col') ? '≈0' : '—';
+            out += `<td class="na${calc}">${t}</td>`; return;
+          }
+          const a = isSum ? 0 : (0.06 + 0.44 * x / max).toFixed(2);
+          out += `<td class="${calc.trim()}" style="background:rgba(255,62,0,${a}) !important;">${fmt(x)}</td>`;
+        });
+        out += '</tr>';
+      });
+      document.getElementById('aa-table').innerHTML = out + '</tbody>';
+
+      // Leucine-equivalent bars
+      const target = 25 * data.Leu[0] / 100;
+      const colors = ['var(--ember)','var(--sunburst)','var(--sunburst)','var(--sky)','var(--meadow)','var(--meadow)','var(--spearmint)','var(--deep-amber)'];
+      const need = cols.map((c, i) => ({ c, g: target / (data.Leu[i] / 100), color: colors[i] }));
+      const gmax = Math.max(...need.map(x => x.g));
+      document.getElementById('leu-bars').innerHTML = need.map(x => `
+        <div class="ratio-row">
+          <div class="ratio-meta"><span class="r-name">${x.c.n} ${x.c.s}</span><span class="r-pct">${x.g.toFixed(0)} g（乳清的 ${(x.g/25).toFixed(1)} 倍）</span></div>
+          <div class="ratio-track"><div class="ratio-fill" style="width:${(x.g/gmax*100).toFixed(1)}%; background:${x.color} !important;"></div></div>
+        </div>`).join('');
+    })();
     /* ─── 1. ACCORDION ──────────────────────────────────────────── */
     document.querySelectorAll('.protein-card').forEach(card => {
       const header = card.querySelector('.protein-header');
